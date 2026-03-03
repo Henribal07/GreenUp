@@ -1,201 +1,519 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GreenUp</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GreenUp - Nachhaltige Challenge-App</title>
 <style>
-body{
-    font-family: Arial, sans-serif;
-    margin:0;
-    background:#f4f9f6;
-    color:#1d3b2a;
-}
-header{
-    background:#2e7d32;
-    color:white;
-    padding:15px;
-    text-align:center;
-    font-size:24px;
-    font-weight:bold;
-}
-.container{
-    padding:20px;
-    max-width:800px;
-    margin:auto;
-}
-.card{
-    background:white;
-    padding:15px;
-    margin-bottom:15px;
-    border-radius:12px;
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
-}
-button{
-    background:#2e7d32;
-    color:white;
-    border:none;
-    padding:10px 15px;
-    border-radius:8px;
-    cursor:pointer;
-}
-button:hover{
-    background:#256428;
-}
-.progress{
-    background:#ddd;
-    border-radius:10px;
-    overflow:hidden;
-    height:20px;
-}
-.progress-bar{
-    height:100%;
-    background:#4caf50;
-    width:0%;
-}
-.badge{
-    background:#a5d6a7;
-    padding:5px 10px;
-    border-radius:20px;
-    display:inline-block;
-    margin:3px;
-}
-input{
-    padding:8px;
-    margin:5px 0;
-    width:100%;
-}
-.hidden{
-    display:none;
-}
+    /* Reset & Grundstil */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0; padding: 0;
+      background: #f0f8f5;
+      color: #2a3a1f;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #386641;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #6a994e;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    nav button:hover, nav button.active {
+      background: #a7c957;
+      color: #2a3a1f;
+    }
+    main {
+      flex-grow: 1;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    section {
+      display: none;
+    }
+    section.active {
+      display: block;
+    }
+    h2 {
+      color: #386641;
+      border-bottom: 2px solid #6a994e;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    /* Challenge List */
+    .challenge {
+      background: white;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+    .challenge-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+      color: #52734d;
+    }
+    .challenge-tip {
+      font-style: italic;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      color: #819b7a;
+    }
+    .challenge-actions {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .challenge-actions input[type="file"] {
+      flex-grow: 1;
+    }
+    button.complete-btn {
+      background: #a7c957;
+      border: none;
+      color: #2a3a1f;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    button.complete-btn:hover:not(:disabled) {
+      background: #86a841;
+    }
+    button.complete-btn:disabled {
+      background: #c1d9a6;
+      cursor: not-allowed;
+    }
+    /* Fortschrittsanzeige */
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      background: #d8e2dc;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: #2a3a1f;
+    }
+    .stats div {
+      text-align: center;
+      flex: 1;
+    }
+    /* Gutschein-Bereich */
+    .voucher {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .voucher-desc {
+      flex: 2;
+    }
+    .voucher-points {
+      flex: 1;
+      font-weight: 700;
+      color: #52734d;
+    }
+    .voucher button {
+      flex: 1;
+      background: #6a994e;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .voucher button:hover {
+      background: #52734d;
+    }
+    /* Feedback */
+    form {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+      max-width: 600px;
+      margin: auto;
+    }
+    form label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #52734d;
+    }
+    form textarea, form input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.3rem;
+      border: 1px solid #a7c957;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    form button {
+      margin-top: 1rem;
+      background: #6a994e;
+      border: none;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.3s;
+    }
+    form button:hover {
+      background: #52734d;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      .challenge-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .voucher {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        flex-wrap: wrap;
+      }
+    }
 </style>
 </head>
-
 <body>
-
-<header>🌱 GreenUp</header>
-
-<div class="container">
-
-<div class="card" id="loginCard">
-<h3>Registrieren / Login</h3>
-<input type="text" id="username" placeholder="Benutzername">
-<input type="email" placeholder="E-Mail">
-<input type="password" placeholder="Passwort">
-<button onclick="startApp()">Start</button>
+<header>GreenUp 🌿 Nachhaltige Challenge-App</header>
+<nav>
+<button class="nav-btn active" data-target="challenges">Challenges</button>
+<button class="nav-btn" data-target="statistics">Statistiken</button>
+<button class="nav-btn" data-target="vouchers">Gutscheine</button>
+<button class="nav-btn" data-target="feedback">Feedback</button>
+</nav>
+<main>
+<!-- Challenges -->
+<section id="challenges" class="active">
+<h2>Nachhaltige Challenges</h2>
+<div id="challenge-list"></div>
+</section>
+<!-- Statistiken -->
+<section id="statistics">
+<h2>Persönliche Statistiken</h2>
+<div class="stats">
+<div>
+<div id="points">0</div>
+          Punkte
 </div>
-
-<div id="app" class="hidden">
-
-<div class="card">
-<h3>👋 Willkommen, <span id="userDisplay"></span></h3>
-<p>Punkte: <strong id="points">0</strong></p>
-<p>Level: <strong id="level">1</strong></p>
-<p>Abgeschlossene Challenges: <strong id="completed">0</strong></p>
-<p>CO₂ Ersparnis: <strong id="co2">0</strong> kg</p>
-
-<div class="progress">
-<div class="progress-bar" id="progressBar"></div>
+<div>
+<div id="level">1</div>
+          Level
 </div>
+<div>
+<div id="completed">0</div>
+          Abgeschlossene Challenges
 </div>
-
-<div class="card">
-<h3>🔥 Heutige Challenges</h3>
-
-<p>🌿 Heute vegetarisch essen (+100 Punkte)</p>
-<button onclick="completeChallenge(100,2)">Abschließen</button>
-
-<p>🚲 Kein Auto benutzen (+150 Punkte)</p>
-<button onclick="completeChallenge(150,5)">Abschließen</button>
-
-<p>🔧 1 Gegenstand reparieren (+200 Punkte)</p>
-<button onclick="completeChallenge(200,4)">Abschließen</button>
-
-<p>🚫 1 Tag plastikfrei (+250 Punkte)</p>
-<button onclick="completeChallenge(250,6)">Abschließen</button>
-
+<div>
+<div id="co2">0</div>
+          CO₂-Ersparnis (kg)
 </div>
-
-<div class="card">
-<h3>🏆 Badges</h3>
-<div id="badges"></div>
-</div>
-
-<div class="card">
-<h3>🎁 Gutscheine</h3>
-<p>500 Punkte = 5€ Gutschein</p>
-<button onclick="redeem(500,'5€ Gutschein')">Einlösen</button>
-
-<p>1000 Punkte = 10€ Gutschein</p>
-<button onclick="redeem(1000,'10€ Gutschein')">Einlösen</button>
-
-<p>2000 Punkte = 15% Rabatt</p>
-<button onclick="redeem(2000,'15% Rabatt')">Einlösen</button>
-
-<p id="voucherOutput"></p>
-</div>
-
-<div class="card">
-<h3>🤝 Partner</h3>
-<p>FREITAG – Taschen aus recycelten LKW-Planen</p>
-<p>VEJA – Nachhaltige Sneaker</p>
-<p>NIKIN – 1 Produkt = 1 Baum</p>
-</div>
-
+<div>
+<div id="streak">0</div>
+          Tage in Folge
 </div>
 </div>
-
-<script>
-let points=0;
-let completed=0;
-let co2=0;
-
-function startApp(){
-    let user=document.getElementById("username").value;
-    if(user===""){ alert("Bitte Benutzername eingeben"); return;}
-    document.getElementById("userDisplay").innerText=user;
-    document.getElementById("loginCard").classList.add("hidden");
-    document.getElementById("app").classList.remove("hidden");
-}
-
-function completeChallenge(p, co2save){
-    points+=p;
-    completed++;
-    co2+=co2save;
-    updateUI();
-}
-
-function updateUI(){
-    document.getElementById("points").innerText=points;
-    document.getElementById("completed").innerText=completed;
-    document.getElementById("co2").innerText=co2;
-
-    let level=Math.floor(points/500)+1;
-    document.getElementById("level").innerText=level;
-
-    let progress=(points%500)/5;
-    document.getElementById("progressBar").style.width=progress+"%";
-
-    if(points>=500){
-        document.getElementById("badges").innerHTML='<span class="badge">🌱 Eco Starter</span>';
+</section>
+<!-- Gutscheine -->
+<section id="vouchers">
+<h2>Gutscheine einlösen</h2>
+<div id="voucher-list"></div>
+<div id="voucher-msg" style="color:green; font-weight:bold; margin-top:1rem;"></div>
+</section>
+<!-- Feedback -->
+<section id="feedback">
+<h2>Feedback & Wünsche</h2>
+<form id="feedback-form">
+<label for="feedback-text">Dein Feedback:</label>
+<textarea id="feedback-text" rows="4" placeholder="Was können wir verbessern?"></textarea>
+<button type="submit">Absenden</button>
+<div id="feedback-msg" style="color:green; font-weight:bold; margin-top:1rem;"></div>
+</form>
+</section>
+</main>
+ 
+  <script>
+    // Beispiel-Daten: Challenges
+    const challenges = [
+      {
+        id: 'c1',
+        title: "Heute nur vegetarisch essen",
+        tip: "Spare ca. 2kg CO₂ durch pflanzliche Ernährung.",
+        points: 50,
+        co2: 2,
+        requiresPhoto: true,
+      },
+      {
+        id: 'c2',
+        title: "Kein Auto benutzen",
+        tip: "Vermeide ca. 3kg CO₂ durch Fahrrad oder zu Fuß.",
+        points: 70,
+        co2: 3,
+        requiresPhoto: false,
+      },
+      {
+        id: 'c3',
+        title: "5 Dinge reparieren statt wegwerfen",
+        tip: "Spare Ressourcen und CO₂ durch Reparatur.",
+        points: 100,
+        co2: 4,
+        requiresPhoto: false,
+      },
+      {
+        id: 'c4',
+        title: "1 Tag plastikfrei leben",
+        tip: "Reduziere Plastikmüll und schone Umwelt.",
+        points: 60,
+        co2: 1.5,
+        requiresPhoto: true,
+      }
+    ];
+ 
+    // Gutscheine
+    const vouchers = [
+      { id: 'v1', desc: '5€ Gutschein bei FREITAG (500 Punkte)', cost: 500 },
+      { id: 'v2', desc: '10€ Gutschein bei VEJA (1000 Punkte)', cost: 1000 },
+      { id: 'v3', desc: '15% Rabattcode bei NIKIN (2000 Punkte)', cost: 2000 },
+    ];
+ 
+    // Nutzerdaten & Status aus localStorage laden oder initialisieren
+    let userData = JSON.parse(localStorage.getItem('greenupUserData')) || {
+      points: 0,
+      level: 1,
+      completedChallenges: [],
+      co2Saved: 0,
+      streak: 0,
+      lastChallengeDate: null,
+      redeemedVouchers: [],
+    };
+ 
+    // Hilfsfunktion: speichern
+    function saveUserData() {
+      localStorage.setItem('greenupUserData', JSON.stringify(userData));
     }
-    if(points>=1000){
-        document.getElementById("badges").innerHTML+='<span class="badge">🔥 Green Pro</span>';
+ 
+    // Navigation & Sektionen
+    const navButtons = document.querySelectorAll('nav button.nav-btn');
+    const sections = document.querySelectorAll('main section');
+ 
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-target');
+        sections.forEach(sec => {
+          sec.classList.toggle('active', sec.id === target);
+        });
+        if(target === 'statistics') updateStats();
+        if(target === 'vouchers') renderVouchers();
+      });
+    });
+ 
+    // Challenges rendern
+    function renderChallenges() {
+      const container = document.getElementById('challenge-list');
+      container.innerHTML = '';
+ 
+      challenges.forEach(challenge => {
+        const div = document.createElement('div');
+        div.className = 'challenge';
+ 
+        const title = document.createElement('div');
+        title.className = 'challenge-title';
+        title.textContent = challenge.title;
+ 
+        const tip = document.createElement('div');
+        tip.className = 'challenge-tip';
+        tip.textContent = challenge.tip;
+ 
+        const actions = document.createElement('div');
+        actions.className = 'challenge-actions';
+ 
+        // Foto Upload, wenn benötigt
+        let photoInput = null;
+        if(challenge.requiresPhoto) {
+          photoInput = document.createElement('input');
+          photoInput.type = 'file';
+          photoInput.accept = 'image/*';
+          photoInput.title = 'Foto als Nachweis hochladen (optional)';
+          actions.appendChild(photoInput);
+        }
+ 
+        // Button "Abschließen"
+        const btn = document.createElement('button');
+        btn.textContent = userData.completedChallenges.includes(challenge.id) ? 'Abgeschlossen' : 'Challenge abschließen';
+        btn.className = 'complete-btn';
+        btn.disabled = userData.completedChallenges.includes(challenge.id);
+        actions.appendChild(btn);
+ 
+        // Event bei Buttonklick
+        btn.addEventListener('click', () => {
+          // Wenn Foto benötigt wird, sicherstellen dass eins ausgewählt wurde
+          if(challenge.requiresPhoto && (!photoInput || !photoInput.files.length)) {
+            alert('Bitte lade ein Foto als Nachweis hoch.');
+            return;
+          }
+ 
+          // Punkte und CO2 hinzufügen
+          userData.points += challenge.points;
+          userData.co2Saved += challenge.co2;
+ 
+          // Streak berechnen
+          const today = new Date().toISOString().slice(0,10);
+          if(userData.lastChallengeDate) {
+            const lastDate = new Date(userData.lastChallengeDate);
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            if(lastDate.toISOString().slice(0,10) === yesterday.toISOString().slice(0,10)) {
+              userData.streak++;
+            } else if(lastDate.toISOString().slice(0,10) !== today) {
+              userData.streak = 1;
+            }
+          } else {
+            userData.streak = 1;
+          }
+          userData.lastChallengeDate = today;
+ 
+          // Challenge als abgeschlossen markieren
+          userData.completedChallenges.push(challenge.id);
+ 
+          // Level up, wenn Punkte überschritten (jeder 500 Punkte Level up)
+          const newLevel = Math.floor(userData.points / 500) + 1;
+          if(newLevel > userData.level) {
+            userData.level = newLevel;
+            alert('Herzlichen Glückwunsch! Du hast Level ' + userData.level + ' erreicht!');
+          }
+ 
+          saveUserData();
+          renderChallenges();
+          updateStats();
+          alert('Challenge erfolgreich abgeschlossen! Du hast ' + challenge.points + ' Punkte erhalten.');
+        });
+ 
+        div.appendChild(title);
+        div.appendChild(tip);
+        div.appendChild(actions);
+ 
+        container.appendChild(div);
+      });
     }
-}
-
-function redeem(cost,label){
-    if(points>=cost){
-        points-=cost;
-        updateUI();
-        let code="GREEN"+Math.floor(Math.random()*10000);
-        document.getElementById("voucherOutput").innerText=
-        "🎉 Gutschein eingelöst! Dein Code: "+code+" ("+label+")";
-    }else{
-        alert("Nicht genügend Punkte!");
+ 
+    // Statistik aktualisieren
+    function updateStats() {
+      document.getElementById('points').textContent = userData.points;
+      document.getElementById('level').textContent = userData.level;
+      document.getElementById('completed').textContent = userData.completedChallenges.length;
+      document.getElementById('co2').textContent = userData.co2Saved.toFixed(1);
+      document.getElementById('streak').textContent = userData.streak;
     }
-}
-</script>
-
+ 
+    // Gutscheine rendern
+    function renderVouchers() {
+      const container = document.getElementById('voucher-list');
+      const msg = document.getElementById('voucher-msg');
+      container.innerHTML = '';
+      msg.textContent = '';
+ 
+      vouchers.forEach(voucher => {
+        const div = document.createElement('div');
+        div.className = 'voucher';
+ 
+        const desc = document.createElement('div');
+        desc.className = 'voucher-desc';
+        desc.textContent = voucher.desc;
+ 
+        const cost = document.createElement('div');
+        cost.className = 'voucher-points';
+        cost.textContent = voucher.cost + ' Punkte';
+ 
+        const btn = document.createElement('button');
+        btn.textContent = userData.redeemedVouchers.includes(voucher.id) ? 'Eingelöst' : 'Einlösen';
+        btn.disabled = userData.redeemedVouchers.includes(voucher.id) || userData.points < voucher.cost;
+ 
+        btn.addEventListener('click', () => {
+          if(userData.points >= voucher.cost && !userData.redeemedVouchers.includes(voucher.id)) {
+            userData.points -= voucher.cost;
+            userData.redeemedVouchers.push(voucher.id);
+            saveUserData();
+            renderVouchers();
+            updateStats();
+            msg.textContent = `Gutschein "${voucher.desc}" wurde erfolgreich eingelöst!`;
+          }
+        });
+ 
+        div.appendChild(desc);
+        div.appendChild(cost);
+        div.appendChild(btn);
+ 
+        container.appendChild(div);
+      });
+    }
+ 
+    // Feedback absenden
+    const feedbackForm = document.getElementById('feedback-form');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    feedbackForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const text = document.getElementById('feedback-text').value.trim();
+      if(text.length < 5) {
+        alert('Bitte gib ein aussagekräftiges Feedback ein.');
+        return;
+      }
+      // Einfach nur local speichern + Bestätigung, kein Server
+      let feedbacks = JSON.parse(localStorage.getItem('greenupFeedbacks') || '[]');
+      feedbacks.push({ text, date: new Date().toISOString() });
+      localStorage.setItem('greenupFeedbacks', JSON.stringify(feedbacks));
+      feedbackMsg.textContent = 'Danke für dein Feedback!';
+      feedbackForm.reset();
+      setTimeout(() => feedbackMsg.textContent = '', 4000);
+    });
+ 
+    // Initialisierung
+    renderChallenges();
+    updateStats();
+ 
+  </script>
 </body>
 </html>
