@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenUp</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f9f6;
+    color:#1d3b2a;
+}
+header{
+    background:#2e7d32;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+.container{
+    padding:20px;
+    max-width:800px;
+    margin:auto;
+}
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+button{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:hover{
+    background:#256428;
+}
+.progress{
+    background:#ddd;
+    border-radius:10px;
+    overflow:hidden;
+    height:20px;
+}
+.progress-bar{
+    height:100%;
+    background:#4caf50;
+    width:0%;
+}
+.badge{
+    background:#a5d6a7;
+    padding:5px 10px;
+    border-radius:20px;
+    display:inline-block;
+    margin:3px;
+}
+input{
+    padding:8px;
+    margin:5px 0;
+    width:100%;
+}
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌱 GreenUp</header>
+
+<div class="container">
+
+<div class="card" id="loginCard">
+<h3>Registrieren / Login</h3>
+<input type="text" id="username" placeholder="Benutzername">
+<input type="email" placeholder="E-Mail">
+<input type="password" placeholder="Passwort">
+<button onclick="startApp()">Start</button>
+</div>
+
+<div id="app" class="hidden">
+
+<div class="card">
+<h3>👋 Willkommen, <span id="userDisplay"></span></h3>
+<p>Punkte: <strong id="points">0</strong></p>
+<p>Level: <strong id="level">1</strong></p>
+<p>Abgeschlossene Challenges: <strong id="completed">0</strong></p>
+<p>CO₂ Ersparnis: <strong id="co2">0</strong> kg</p>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>🔥 Heutige Challenges</h3>
+
+<p>🌿 Heute vegetarisch essen (+100 Punkte)</p>
+<button onclick="completeChallenge(100,2)">Abschließen</button>
+
+<p>🚲 Kein Auto benutzen (+150 Punkte)</p>
+<button onclick="completeChallenge(150,5)">Abschließen</button>
+
+<p>🔧 1 Gegenstand reparieren (+200 Punkte)</p>
+<button onclick="completeChallenge(200,4)">Abschließen</button>
+
+<p>🚫 1 Tag plastikfrei (+250 Punkte)</p>
+<button onclick="completeChallenge(250,6)">Abschließen</button>
+
+</div>
+
+<div class="card">
+<h3>🏆 Badges</h3>
+<div id="badges"></div>
+</div>
+
+<div class="card">
+<h3>🎁 Gutscheine</h3>
+<p>500 Punkte = 5€ Gutschein</p>
+<button onclick="redeem(500,'5€ Gutschein')">Einlösen</button>
+
+<p>1000 Punkte = 10€ Gutschein</p>
+<button onclick="redeem(1000,'10€ Gutschein')">Einlösen</button>
+
+<p>2000 Punkte = 15% Rabatt</p>
+<button onclick="redeem(2000,'15% Rabatt')">Einlösen</button>
+
+<p id="voucherOutput"></p>
+</div>
+
+<div class="card">
+<h3>🤝 Partner</h3>
+<p>FREITAG – Taschen aus recycelten LKW-Planen</p>
+<p>VEJA – Nachhaltige Sneaker</p>
+<p>NIKIN – 1 Produkt = 1 Baum</p>
+</div>
+
+</div>
+</div>
+
+<script>
+let points=0;
+let completed=0;
+let co2=0;
+
+function startApp(){
+    let user=document.getElementById("username").value;
+    if(user===""){ alert("Bitte Benutzername eingeben"); return;}
+    document.getElementById("userDisplay").innerText=user;
+    document.getElementById("loginCard").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+}
+
+function completeChallenge(p, co2save){
+    points+=p;
+    completed++;
+    co2+=co2save;
+    updateUI();
+}
+
+function updateUI(){
+    document.getElementById("points").innerText=points;
+    document.getElementById("completed").innerText=completed;
+    document.getElementById("co2").innerText=co2;
+
+    let level=Math.floor(points/500)+1;
+    document.getElementById("level").innerText=level;
+
+    let progress=(points%500)/5;
+    document.getElementById("progressBar").style.width=progress+"%";
+
+    if(points>=500){
+        document.getElementById("badges").innerHTML='<span class="badge">🌱 Eco Starter</span>';
+    }
+    if(points>=1000){
+        document.getElementById("badges").innerHTML+='<span class="badge">🔥 Green Pro</span>';
+    }
+}
+
+function redeem(cost,label){
+    if(points>=cost){
+        points-=cost;
+        updateUI();
+        let code="GREEN"+Math.floor(Math.random()*10000);
+        document.getElementById("voucherOutput").innerText=
+        "🎉 Gutschein eingelöst! Dein Code: "+code+" ("+label+")";
+    }else{
+        alert("Nicht genügend Punkte!");
+    }
+}
+</script>
+
+</body>
+</html>
